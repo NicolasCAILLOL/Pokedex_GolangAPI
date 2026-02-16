@@ -1,0 +1,57 @@
+{{define "home"}}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pokémon Tracker - Accueil</title>
+    <link rel="stylesheet" href="/static/css/main.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <h1 class="logo">Pokémon Tracker</h1>
+                <nav class="nav">
+                    <a href="/" class="nav-link active">Accueil</a>
+                    <a href="/favorites" class="nav-link">Favoris ⭐</a>
+                    <a href="/about" class="nav-link">À propos</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h2 class="hero-title">Explorez les Pokédex des différentes régions</h2>
+            <p class="hero-subtitle">Choisissez une région pour découvrir tous ses Pokémon</p>
+        </div>
+    </section>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="regions-grid">
+                {{range .}}
+                <a href="/pokedex?region={{.ID}}" class="region-card">
+                    <div class="region-card-header">
+                        <h3 class="region-name">{{.DisplayName}}</h3>
+                        <span class="region-badge">Pokédex</span>
+                    </div>
+                    <p class="region-description">{{.Description}}</p>
+                    <div class="region-cta">
+                        <span class="cta-text">Explorer →</span>
+                    </div>
+                </a>
+                {{end}}
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Pokémon Tracker</p>
+        </div>
+    </footer>
+</body>
+</html>
+{{end}}

@@ -1,0 +1,42 @@
+{{define "404"}}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 - Page non trouvée</title>
+    <link rel="stylesheet" href="/static/css/main.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <h1 class="logo">🎮 Pokémon Tracker</h1>
+                <nav class="nav">
+                    <a href="/" class="nav-link">Accueil</a>
+                    <a href="/favorites" class="nav-link">Favoris ⭐</a>
+                    <a href="/about" class="nav-link">À propos</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="error-page">
+        <div class="container">
+            <div class="error-content">
+                <h1 class="error-code">404</h1>
+                <h2 class="error-title">Page non trouvée</h2>
+                <p class="error-message">La page que vous cherchez n'existe pas.</p>
+                <a href="/" class="btn-primary">Retour à l'accueil</a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Pokémon Tracker</p>
+        </div>
+    </footer>
+</body>
+</html>
+{{end}}

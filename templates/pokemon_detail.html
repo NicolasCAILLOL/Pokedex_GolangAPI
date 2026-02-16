@@ -1,0 +1,165 @@
+{{define "pokemon_detail"}}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{.Pokemon.DisplayName}} - Pokémon Tracker</title>
+    <link rel="stylesheet" href="/static/css/main.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <h1 class="logo">🎮 Pokémon Tracker</h1>
+                <nav class="nav">
+                    <a href="/" class="nav-link">Accueil</a>
+                    <a href="/favorites" class="nav-link">Favoris ⭐</a>
+                    <a href="/about" class="nav-link">À propos</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Pokemon Detail -->
+    <main class="pokemon-detail-page">
+        <div class="container">
+            <a href="javascript:history.back()" class="back-link">← Retour</a>
+
+            <div class="pokemon-detail-card">
+                <!-- Left Column - Image -->
+                <div class="detail-image-section">
+                    <img src="{{.Pokemon.Image}}" alt="{{.Pokemon.DisplayName}}" class="detail-image">
+                    <div class="detail-badges">
+                        {{if .Pokemon.IsLegendary}}
+                        <span class="badge-legendary">✨ Légendaire</span>
+                        {{end}}
+                        {{if .Pokemon.IsMythical}}
+                        <span class="badge-mythical">🌟 Fabuleux</span>
+                        {{end}}
+                    </div>
+                </div>
+
+                <!-- Right Column - Info -->
+                <div class="detail-info-section">
+                    <div class="detail-header">
+                        <div>
+                            <span class="detail-id">#{{.Pokemon.ID}}</span>
+                            <h2 class="detail-name">{{.Pokemon.DisplayName}}</h2>
+                        </div>
+                        <form action="/favorite/toggle" method="post" class="favorite-form-detail">
+                            <input type="hidden" name="pokemon_id" value="{{.Pokemon.ID}}">
+                            <input type="hidden" name="pokemon_name" value="{{.Pokemon.Name}}">
+                            <button type="submit" class="btn-favorite-large">
+                                {{if .IsFavorite}}
+                                ⭐ Retirer des favoris
+                                {{else}}
+                                ☆ Ajouter aux favoris
+                                {{end}}
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Types -->
+                    <div class="detail-types">
+                        {{range $index, $type := .Pokemon.Types}}
+                        <span class="type-badge-large" style="background-color: {{index $.Pokemon.TypeColors $index}};">
+                            {{$type}}
+                        </span>
+                        {{end}}
+                    </div>
+
+                    <!-- Description -->
+                    <div class="detail-description">
+                        <p>{{.Pokemon.Description}}</p>
+                    </div>
+
+                    <!-- Physical Info -->
+                    <div class="detail-physical">
+                        <div class="physical-item">
+                            <span class="physical-label">Taille</span>
+                            <span class="physical-value">{{.Pokemon.Height}} dm</span>
+                        </div>
+                        <div class="physical-item">
+                            <span class="physical-label">Poids</span>
+                            <span class="physical-value">{{.Pokemon.Weight}} hg</span>
+                        </div>
+                        <div class="physical-item">
+                            <span class="physical-label">Génération</span>
+                            <span class="physical-value">{{.Pokemon.Generation}}</span>
+                        </div>
+                    </div>
+
+                    <!-- Abilities -->
+                    <div class="detail-abilities">
+                        <h3 class="section-title">💫 Talents</h3>
+                        <div class="abilities-list">
+                            {{range .Pokemon.Abilities}}
+                            <span class="ability-badge">{{.}}</span>
+                            {{end}}
+                        </div>
+                    </div>
+
+                    <!-- Stats -->
+                    <div class="detail-stats">
+                        <h3 class="section-title">📊 Statistiques de base</h3>
+                        <div class="stats-grid">
+                            <div class="stat-item">
+                                <span class="stat-label">❤️ HP</span>
+                                <div class="stat-bar-container">
+                                    <div class="stat-bar" style="width: {{.Pokemon.HP}}%; background-color: #FF5959;"></div>
+                                </div>
+                                <span class="stat-value">{{.Pokemon.HP}}</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">⚔️ Attaque</span>
+                                <div class="stat-bar-container">
+                                    <div class="stat-bar" style="width: {{.Pokemon.Attack}}%; background-color: #F5AC78;"></div>
+                                </div>
+                                <span class="stat-value">{{.Pokemon.Attack}}</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">🛡️ Défense</span>
+                                <div class="stat-bar-container">
+                                    <div class="stat-bar" style="width: {{.Pokemon.Defense}}%; background-color: #FAE078;"></div>
+                                </div>
+                                <span class="stat-value">{{.Pokemon.Defense}}</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">✨ Att. Spé.</span>
+                                <div class="stat-bar-container">
+                                    <div class="stat-bar" style="width: {{.Pokemon.SpecialAttack}}%; background-color: #9DB7F5;"></div>
+                                </div>
+                                <span class="stat-value">{{.Pokemon.SpecialAttack}}</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">💎 Déf. Spé.</span>
+                                <div class="stat-bar-container">
+                                    <div class="stat-bar" style="width: {{.Pokemon.SpecialDefense}}%; background-color: #A7DB8D;"></div>
+                                </div>
+                                <span class="stat-value">{{.Pokemon.SpecialDefense}}</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">⚡ Vitesse</span>
+                                <div class="stat-bar-container">
+                                    <div class="stat-bar" style="width: {{.Pokemon.Speed}}%; background-color: #FA92B2;"></div>
+                                </div>
+                                <span class="stat-value">{{.Pokemon.Speed}}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Pokémon Tracker</p>
+        </div>
+    </footer>
+</body>
+</html>
+{{end}}

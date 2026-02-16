@@ -1,0 +1,222 @@
+{{define "pokedex"}}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pokédex {{.Region.DisplayName}} - Pokémon Tracker</title>
+    <link rel="stylesheet" href="/static/css/main.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <h1 class="logo">🎮 Pokémon Tracker</h1>
+                <nav class="nav">
+                    <a href="/" class="nav-link">Accueil</a>
+                    <a href="/favorites" class="nav-link">Favoris ⭐</a>
+                    <a href="/about" class="nav-link">À propos</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <div class="container">
+            <a href="/">Accueil</a> / <span>Pokédex {{.Region.DisplayName}}</span>
+        </div>
+    </div>
+
+    <!-- Region Header -->
+    <section class="region-header">
+        <div class="container">
+            <h2 class="region-title">Pokédex de {{.Region.DisplayName}}</h2>
+            <p class="region-desc">{{.Region.Description}}</p>
+        </div>
+    </section>
+
+    <!-- Filters Section -->
+    <section class="filters-section">
+        <div class="container">
+            <form action="/pokedex" method="get" class="filters-form">
+                <input type="hidden" name="region" value="{{.Region.ID}}">
+                
+                <!-- Search Bar -->
+                <div class="filter-group">
+                    <label for="search">🔍 Recherche par nom</label>
+                    <input 
+                        type="text" 
+                        id="search" 
+                        name="search" 
+                        placeholder="Ex: pikachu" 
+                        value="{{.SearchQuery}}"
+                        class="filter-input"
+                    >
+                </div>
+
+                <!-- Type Filter -->
+                <div class="filter-group">
+                    <label for="type">🎯 Filtrer par type</label>
+                    <select id="type" name="type" class="filter-select">
+                        <option value="all" {{if eq .TypeFilter ""}}selected{{end}}>Tous les types</option>
+                        <option value="feu" {{if eq .TypeFilter "feu"}}selected{{end}}>🔥 Feu</option>
+                        <option value="eau" {{if eq .TypeFilter "eau"}}selected{{end}}>💧 Eau</option>
+                        <option value="plante" {{if eq .TypeFilter "plante"}}selected{{end}}>🌿 Plante</option>
+                        <option value="électrik" {{if eq .TypeFilter "électrik"}}selected{{end}}>⚡ Électrik</option>
+                        <option value="glace" {{if eq .TypeFilter "glace"}}selected{{end}}>❄️ Glace</option>
+                        <option value="combat" {{if eq .TypeFilter "combat"}}selected{{end}}>🥊 Combat</option>
+                        <option value="poison" {{if eq .TypeFilter "poison"}}selected{{end}}>☠️ Poison</option>
+                        <option value="sol" {{if eq .TypeFilter "sol"}}selected{{end}}>⛰️ Sol</option>
+                        <option value="vol" {{if eq .TypeFilter "vol"}}selected{{end}}>🦅 Vol</option>
+                        <option value="psy" {{if eq .TypeFilter "psy"}}selected{{end}}>🔮 Psy</option>
+                        <option value="insecte" {{if eq .TypeFilter "insecte"}}selected{{end}}>🐛 Insecte</option>
+                        <option value="roche" {{if eq .TypeFilter "roche"}}selected{{end}}>🪨 Roche</option>
+                        <option value="spectre" {{if eq .TypeFilter "spectre"}}selected{{end}}>👻 Spectre</option>
+                        <option value="dragon" {{if eq .TypeFilter "dragon"}}selected{{end}}>🐉 Dragon</option>
+                        <option value="ténèbres" {{if eq .TypeFilter "ténèbres"}}selected{{end}}>🌑 Ténèbres</option>
+                        <option value="acier" {{if eq .TypeFilter "acier"}}selected{{end}}>⚙️ Acier</option>
+                        <option value="fée" {{if eq .TypeFilter "fée"}}selected{{end}}>✨ Fée</option>
+                    </select>
+                </div>
+
+                <!-- Stats Filters -->
+                <div class="filter-group">
+                    <label for="min_hp">❤️ HP minimum</label>
+                    <input 
+                        type="number" 
+                        id="min_hp" 
+                        name="min_hp" 
+                        placeholder="Ex: 50" 
+                        {{if .MinHP}}value="{{.MinHP}}"{{end}}
+                        class="filter-input"
+                        min="0"
+                        max="255"
+                    >
+                </div>
+
+                <div class="filter-group">
+                    <label for="min_attack">⚔️ Attaque minimum</label>
+                    <input 
+                        type="number" 
+                        id="min_attack" 
+                        name="min_attack" 
+                        placeholder="Ex: 50" 
+                        {{if .MinAttack}}value="{{.MinAttack}}"{{end}}
+                        class="filter-input"
+                        min="0"
+                        max="255"
+                    >
+                </div>
+
+                <div class="filter-group">
+                    <label for="min_defense">🛡️ Défense minimum</label>
+                    <input 
+                        type="number" 
+                        id="min_defense" 
+                        name="min_defense" 
+                        placeholder="Ex: 50" 
+                        {{if .MinDefense}}value="{{.MinDefense}}"{{end}}
+                        class="filter-input"
+                        min="0"
+                        max="255"
+                    >
+                </div>
+
+                <div class="filter-actions">
+                    <button type="submit" class="btn-primary">Appliquer les filtres</button>
+                    <a href="/pokedex?region={{.Region.ID}}" class="btn-secondary">Réinitialiser</a>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Results Info -->
+    <section class="results-info">
+        <div class="container">
+            <p class="results-text">
+                {{if eq .Total 0}}
+                    Aucun Pokémon trouvé avec ces critères 😢
+                {{else}}
+                    Affichage de {{len .Pokemons}} Pokémon(s) sur {{.Total}} au total
+                    <span class="page-info">(Page {{.CurrentPage}} / {{.TotalPages}})</span>
+                {{end}}
+            </p>
+        </div>
+    </section>
+
+    <!-- Pokemon Grid -->
+    <main class="main-content">
+        <div class="container">
+            {{if .Pokemons}}
+            <div class="pokemon-grid">
+                {{range $pokemon := .Pokemons}}
+                <div class="pokemon-card">
+                    <a href="/pokemon?id={{$pokemon.ID}}" class="pokemon-link">
+                        <div class="pokemon-image-container">
+                            <img src="{{$pokemon.Image}}" alt="{{$pokemon.DisplayName}}" class="pokemon-image">
+                            <span class="pokemon-id">#{{$pokemon.ID}}</span>
+                        </div>
+                        <h3 class="pokemon-name">{{$pokemon.DisplayName}}</h3>
+                        <div class="pokemon-types">
+                            {{range $index, $type := $pokemon.Types}}
+                            <span class="type-badge" style="background-color: {{index $pokemon.TypeColors $index}};">
+                                {{$type}}
+                            </span>
+                            {{end}}
+                        </div>
+                    </a>
+                    <form action="/favorite/toggle" method="post" class="favorite-form">
+                        <input type="hidden" name="pokemon_id" value="{{$pokemon.ID}}">
+                        <input type="hidden" name="pokemon_name" value="{{$pokemon.Name}}">
+                        <button type="submit" class="btn-favorite">⭐ Favori</button>
+                    </form>
+                </div>
+                {{end}}
+            </div>
+            {{else}}
+            <div class="no-results">
+                <p>😢 Aucun Pokémon ne correspond à vos critères de recherche.</p>
+                <a href="/pokedex?region={{.Region.ID}}" class="btn-primary">Réinitialiser les filtres</a>
+            </div>
+            {{end}}
+        </div>
+    </main>
+
+    <!-- Pagination -->
+    {{if gt .Total 0}}
+    <section class="pagination-section">
+        <div class="container">
+            <div class="pagination">
+                {{if .HasPrevious}}
+                <a href="/pokedex?region={{.Region.ID}}&offset={{.PreviousOffset}}&limit={{.Limit}}{{if .SearchQuery}}&search={{.SearchQuery}}{{end}}{{if .TypeFilter}}&type={{.TypeFilter}}{{end}}{{if .MinHP}}&min_hp={{.MinHP}}{{end}}{{if .MinAttack}}&min_attack={{.MinAttack}}{{end}}{{if .MinDefense}}&min_defense={{.MinDefense}}{{end}}" class="btn-pagination">
+                    ← Précédent
+                </a>
+                {{else}}
+                <span class="btn-pagination disabled">← Précédent</span>
+                {{end}}
+
+                <span class="pagination-info">Page {{.CurrentPage}} / {{.TotalPages}}</span>
+
+                {{if .HasNext}}
+                <a href="/pokedex?region={{.Region.ID}}&offset={{.NextOffset}}&limit={{.Limit}}{{if .SearchQuery}}&search={{.SearchQuery}}{{end}}{{if .TypeFilter}}&type={{.TypeFilter}}{{end}}{{if .MinHP}}&min_hp={{.MinHP}}{{end}}{{if .MinAttack}}&min_attack={{.MinAttack}}{{end}}{{if .MinDefense}}&min_defense={{.MinDefense}}{{end}}" class="btn-pagination">
+                    Suivant →
+                </a>
+                {{else}}
+                <span class="btn-pagination disabled">Suivant →</span>
+                {{end}}
+            </div>
+        </div>
+    </section>
+    {{end}}
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Pokémon Tracker</p>
+        </div>
+    </footer>
+</body>
+</html>
+{{end}}

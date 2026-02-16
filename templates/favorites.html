@@ -1,0 +1,87 @@
+{{define "favorites"}}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mes Favoris - Pokémon Tracker</title>
+    <link rel="stylesheet" href="/static/css/main.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <h1 class="logo">🎮 Pokémon Tracker</h1>
+                <nav class="nav">
+                    <a href="/" class="nav-link">Accueil</a>
+                    <a href="/favorites" class="nav-link active">Favoris ⭐</a>
+                    <a href="/about" class="nav-link">À propos</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Favorites Header -->
+    <section class="favorites-header">
+        <div class="container">
+            <h2 class="favorites-title">⭐ Mes Pokémon Favoris</h2>
+            <p class="favorites-subtitle">
+                {{if .}}
+                    Vous avez {{len .}} Pokémon dans vos favoris
+                {{else}}
+                    Vous n'avez pas encore de favoris
+                {{end}}
+            </p>
+        </div>
+    </section>
+
+    <!-- Favorites Content -->
+    <main class="main-content">
+        <div class="container">
+            {{if .}}
+            <div class="pokemon-grid">
+                {{range $pokemon := .}}
+                <div class="pokemon-card">
+                    <a href="/pokemon?id={{$pokemon.ID}}" class="pokemon-link">
+                        <div class="pokemon-image-container">
+                            <img src="{{$pokemon.Image}}" alt="{{$pokemon.DisplayName}}" class="pokemon-image">
+                            <span class="pokemon-id">#{{$pokemon.ID}}</span>
+                        </div>
+                        <h3 class="pokemon-name">{{$pokemon.DisplayName}}</h3>
+                        <div class="pokemon-types">
+                            {{range $index, $type := $pokemon.Types}}
+                            <span class="type-badge" style="background-color: {{index $pokemon.TypeColors $index}};">
+                                {{$type}}
+                            </span>
+                            {{end}}
+                        </div>
+                    </a>
+                    <form action="/favorite/toggle" method="post" class="favorite-form">
+                        <input type="hidden" name="pokemon_id" value="{{$pokemon.ID}}">
+                        <input type="hidden" name="pokemon_name" value="{{$pokemon.Name}}">
+                        <button type="submit" class="btn-remove-favorite">❌ Retirer</button>
+                    </form>
+                </div>
+                {{end}}
+            </div>
+            {{else}}
+            <div class="no-favorites">
+                <div class="no-favorites-icon">⭐</div>
+                <h3>Aucun favori pour le moment</h3>
+                <p>Ajoutez des Pokémon à vos favoris en explorant les différentes régions !</p>
+                <a href="/" class="btn-primary">Explorer les régions</a>
+            </div>
+            {{end}}
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Pokémon Tracker</p>
+        </div>
+    </footer>
+</body>
+</html>
+{{end}}

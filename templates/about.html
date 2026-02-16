@@ -1,0 +1,131 @@
+{{define "about"}}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>À propos - Pokémon Tracker</title>
+    <link rel="stylesheet" href="/static/css/main.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <h1 class="logo">🎮 Pokémon Tracker</h1>
+                <nav class="nav">
+                    <a href="/" class="nav-link">Accueil</a>
+                    <a href="/favorites" class="nav-link">Favoris ⭐</a>
+                    <a href="/about" class="nav-link active">À propos</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <section class="about-hero">
+        <div class="container">
+            <h2 class="about-title">À propos du projet</h2>
+            <p class="about-subtitle">Projet Groupie Tracker - Exploitation d'une API REST</p>
+        </div>
+    </section>
+
+    <main class="about-content">
+        <div class="container">
+            <section class="about-section">
+                <h3 class="section-title">Description</h3>
+                <div class="section-content">
+                    <p>Pokémon Tracker est un site web qui permet d'explorer les Pokédex des différentes régions (Kanto, Johto, etc.) en utilisant l'API PokéAPI.</p>
+                    <p>Le projet implémente un système de recherche, de filtrage, de pagination et de gestion des favoris.</p>
+                </div>
+            </section>
+
+            <section class="about-section">
+                <h3 class="section-title">Fonctionnalités</h3>
+                <div class="section-content">
+                    <ul>
+                        <li><strong>Recherche :</strong> Trouve un Pokémon par son nom</li>
+                        <li><strong>Filtres :</strong> Par type et statistiques (cumulables)</li>
+                        <li><strong>Pagination :</strong> Navigation par pages de 20 Pokémon</li>
+                        <li><strong>Favoris :</strong> Sauvegarde persistante en JSON</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="about-section">
+                <h3 class="section-title">API et Endpoints</h3>
+                <div class="section-content">
+                    <p><strong>API :</strong> PokéAPI v2 (https://pokeapi.co/api/v2)</p>
+                    <ul>
+                        <li><code>/pokedex/{id}</code> - Liste des Pokémon d'une région</li>
+                        <li><code>/pokemon/{id}</code> - Détails d'un Pokémon</li>
+                        <li><code>/pokemon-species/{id}</code> - Informations d'espèce</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="about-section">
+                <h3 class="section-title">Routes</h3>
+                <div class="section-content">
+                    <ul>
+                        <li><code>GET /</code> - Page d'accueil</li>
+                        <li><code>GET /pokedex?region={id}</code> - Pokédex d'une région</li>
+                        <li><code>GET /pokemon?id={id}</code> - Détails d'un Pokémon</li>
+                        <li><code>GET /favorites</code> - Liste des favoris</li>
+                        <li><code>POST /favorite/toggle</code> - Ajouter/retirer un favori</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="about-section faq-section">
+                <h3 class="section-title">FAQ - Gestion de projet</h3>
+                
+                <div class="faq-item">
+                    <h4 class="faq-question">Comment avez-vous décomposé le projet ?</h4>
+                    <div class="faq-answer">
+                        <p>Le projet a été divisé en plusieurs étapes :</p>
+                        <ol>
+                            <li>Analyse de l'API PokéAPI avec Postman</li>
+                            <li>Mise en place de l'architecture MVC en Go</li>
+                            <li>Développement des fonctionnalités (recherche, filtres, pagination, favoris)</li>
+                            <li>Création de l'interface HTML/CSS</li>
+                            <li>Tests et débogage</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <h4 class="faq-question">Comment avez-vous géré votre temps ?</h4>
+                    <div class="faq-answer">
+                        <p>J'ai priorisé les fonctionnalités obligatoires d'abord, puis l'interface utilisateur. Les tests ont été faits régulièrement pour éviter les bugs accumulés.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <h4 class="faq-question">Quelle stratégie de documentation ?</h4>
+                    <div class="faq-answer">
+                        <p>J'ai utilisé la documentation officielle de Go et de PokéAPI, ainsi que Postman pour tester les endpoints avant de les intégrer dans le code.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="about-section">
+                <h3 class="section-title">Technologies</h3>
+                <div class="section-content">
+                    <ul>
+                        <li>Backend : Go (librairies standard)</li>
+                        <li>Frontend : HTML + CSS</li>
+                        <li>API : PokéAPI v2</li>
+                        <li>Stockage : Fichier JSON</li>
+                    </ul>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Pokémon Tracker</p>
+        </div>
+    </footer>
+</body>
+</html>
+{{end}}
